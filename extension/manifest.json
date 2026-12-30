@@ -1,0 +1,90 @@
+{
+  "manifest_version": 3,
+  "name": "TPB 助手：缩略图 · 批量开链接 · 图片内联",
+  "version": "0.5.0",
+  "description": "列表链接悬停看缩略图；选中文字批量后台打开链接；详情页文本图片链接自动内联显示，点击放大。",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "alarms",
+    "notifications",
+    "scripting",
+    "tabGroups"
+  ],
+  "host_permissions": [
+    "https://tpb.party/*",
+    "https://thepiratebay.org/*",
+    "https://apibay.org/*",
+    "https://trafficimage.club/*",
+    "https://xxxwebdlxxx.org/*",
+    "https://xxxwebdlxxx.top/*",
+    "https://pilot007.org/*",
+    "https://pixfy.cfd/*",
+    "https://rintor.space/*",
+    "https://ko3m.co/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://tpb.party/*", "https://thepiratebay.org/*"],
+      "js": [
+        "shared/constants.js",
+        "shared/messages.js",
+        "shared/settings.js",
+        "shared/url-utils.js",
+        "shared/site-registry.js",
+        "shared/image-refs.js",
+        "content/toast.js",
+        "content/list-preview/list-preview.js",
+        "content/list-preview/hover-popup.js",
+        "content/detail-inline/scanner.js",
+        "content/detail-inline/renderer.js",
+        "content/detail-inline/lightbox.js",
+        "content/detail-inline/inline-controller.js",
+        "content/bootstrap.js"
+      ],
+      "css": [
+        "content/list-preview/list-preview.css",
+        "content/detail-inline/detail-inline.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/no-image.svg"],
+      "matches": ["https://tpb.party/*", "https://thepiratebay.org/*"]
+    }
+  ],
+  "action": {
+    "default_popup": "pages/popup.html",
+    "default_title": "TPB 助手（缩略图 / 开链接 / 内联图片）"
+  },
+  "options_page": "pages/options.html",
+  "commands": {
+    "generate-previews": {
+      "suggested_key": {
+        "default": "Alt+P"
+      },
+      "description": "为当前列表生成缩略图"
+    },
+    "open-selected-urls": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+E",
+        "mac": "Command+Shift+E"
+      },
+      "description": "打开选中文本中的全部链接（后台标签页）"
+    },
+    "inline-detail-images": {
+      "description": "将本页文本中的图片链接内联显示（非详情页手动触发时仅支持图片直链）"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

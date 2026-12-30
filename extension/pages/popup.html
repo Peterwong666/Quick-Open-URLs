@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 240px;
+      margin: 0;
+      padding: 14px;
+      font: 13px/1.5 system-ui, sans-serif;
+    }
+    h1 {
+      font-size: 14px;
+      margin: 0 0 10px;
+    }
+    button {
+      width: 100%;
+      padding: 8px;
+      font-size: 13px;
+      border: none;
+      border-radius: 6px;
+      background: #2563eb;
+      color: #fff;
+      cursor: pointer;
+    }
+    #status {
+      margin: 10px 0;
+      color: #444;
+      font-size: 12px;
+    }
+    a {
+      color: #2563eb;
+      font-size: 12px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>列表缩略图预览</h1>
+  <button id="run">生成缩略图</button>
+  <div id="status"></div>
+  <button id="inline" style="margin-bottom:10px;">内联本页图片</button>
+  <a id="options" href="#">打开设置（链接数 / 图片数 / 尺寸）</a>
+  <script src="popup.js"></script>
+</body>
+</html>

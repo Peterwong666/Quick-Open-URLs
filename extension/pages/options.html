@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>列表缩略图预览 - 设置</title>
+  <style>
+    body {
+      max-width: 480px;
+      margin: 32px auto;
+      padding: 0 20px;
+      font: 14px/1.6 system-ui, sans-serif;
+      color: #222;
+    }
+    h1 {
+      font-size: 18px;
+    }
+    label {
+      display: block;
+      margin: 14px 0;
+    }
+    input {
+      width: 90px;
+      padding: 6px;
+      margin-left: 8px;
+      font-size: 14px;
+    }
+    input[type="checkbox"] {
+      width: auto;
+      margin-left: 0;
+      margin-right: 6px;
+    }
+    select {
+      margin-left: 8px;
+      padding: 6px;
+      font-size: 14px;
+    }
+    h2 {
+      font-size: 15px;
+      margin: 28px 0 4px;
+    }
+    .hint {
+      color: #777;
+      font-size: 12px;
+    }
+    button {
+      padding: 8px 22px;
+      font-size: 14px;
+      border: none;
+      border-radius: 6px;
+      background: #2563eb;
+      color: #fff;
+      cursor: pointer;
+    }
+    #saved {
+      margin-left: 12px;
+      color: #1f7a3d;
+    }
+  </style>
+</head>
+<body>
+  <h1>列表缩略图预览 · 设置</h1>
+
+  <form id="form">
+    <label>
+      每组链接数（1–50；整列表按此大小分批连续处理）
+      <input type="number" id="linkCount" min="1" max="50" required>
+    </label>
+
+    <label>
+      每链接图片数（1–4）
+      <input type="number" id="imagesPerLink" min="1" max="4" required>
+    </label>
+
+    <label>
+      缩略图宽度（px；高度按图片原始比例自适应，不强制）
+      <input type="number" id="thumbWidth" min="80" max="2000" required>
+    </label>
+
+    <label>
+      缓存存活时间（分钟，到期自动删除）
+      <input type="number" id="ttlMinutes" min="1" max="120" required>
+    </label>
+
+    <h2>批量打开选中链接</h2>
+    <label><input type="checkbox" id="ou-lazyLoading">懒加载：标签页聚焦后才真正打开链接</label>
+    <label><input type="checkbox" id="ou-random">随机打乱顺序</label>
+    <label><input type="checkbox" id="ou-reverse">逆序打开</label>
+    <label><input type="checkbox" id="ou-deduplicate">自动去重</label>
+    <label>
+      标签组
+      <select id="ou-tabGroupId">
+        <option value="-1">无分组</option>
+        <option value="-2">新建标签组</option>
+      </select>
+    </label>
+
+    <h2>详情页图片内联</h2>
+    <label><input type="checkbox" id="di-enabled">在支持的详情页（tpb.party / thepiratebay.org）自动内联文本中的图片</label>
+    <label>
+      内联图片最大宽度（px，80–2000；不会超过页面宽度）
+      <input type="number" id="detailInlineWidth" min="80" max="2000" required>
+    </label>
+    <p class="hint">其他页面可用扩展弹窗按钮或「内联本页图片」快捷键手动触发；手动模式仅内联图片直链（.jpg/.png/.webp/.gif），图床页链接会跳过。</p>
+
+    <button type="submit">保存</button>
+    <span id="saved"></span>
+  </form>
+
+  <p class="hint">
+    快捷键可在浏览器中自定义：打开
+    <code>chrome://extensions/shortcuts</code>（默认 Alt+P 生成缩略图、
+    Ctrl+Shift+E 批量打开选中链接；内联本页图片默认未绑定快捷键）。
+  </p>
+
+  <script src="../shared/settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

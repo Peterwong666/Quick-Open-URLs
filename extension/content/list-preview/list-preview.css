@@ -1,0 +1,97 @@
+/* Popup and toast styles. Class names are prefixed lhp- to avoid site clashes. */
+
+.lhp-popup {
+  position: fixed;
+  z-index: 2147483647;
+  background: #111;
+  border: 3px solid #000;
+  border-radius: 4px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+  padding: 6px;
+  pointer-events: none;
+}
+
+.lhp-row {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.lhp-popup img {
+  display: block;
+  /* Width-only limit: intrinsic ratio preserved. Tall images keep their shape;
+     max-height only shrinks to fit the viewport, never stretches. */
+  max-width: var(--lhp-max-width, 660px);
+  max-height: 88vh;
+  width: auto;
+  height: auto;
+  border-radius: 2px;
+  background: #222;
+}
+
+.lhp-noimage {
+  width: 220px;
+  display: block;
+}
+
+.lhp-loading {
+  color: #ddd;
+  font: 13px/1.6 system-ui, sans-serif;
+  padding: 14px 20px;
+  white-space: nowrap;
+}
+
+.lhp-toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  padding: 10px 16px;
+  border-radius: 6px;
+  color: #fff;
+  font: 13px/1.4 system-ui, sans-serif;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.lhp-toast-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lhp-toast[data-level="info"] {
+  background: #334155;
+}
+
+.lhp-toast[data-level="success"] {
+  background: #1f7a3d;
+}
+
+.lhp-toast[data-level="error"] {
+  background: #b34020;
+}
+
+a.lhp-ready {
+  text-decoration-style: solid;
+}
+
+a.lhp-failed::after {
+  content: "⚠";
+  color: #e0553a;
+  margin-left: 4px;
+}
+
+/* Distinct from the failure marker: this detail page genuinely has no image. */
+a.lhp-noimage-link::after {
+  content: "无图";
+  font-size: 10px;
+  color: #9a9a9a;
+  margin-left: 4px;
+  padding: 0 3px;
+  border: 1px solid #6a6a6a;
+  border-radius: 2px;
+}
